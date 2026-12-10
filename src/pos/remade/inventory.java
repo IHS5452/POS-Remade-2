@@ -7,6 +7,7 @@
 package pos.remade;
 
 import business.TSI;
+import static business.TSI.inventoryAmmts;
 import java.awt.Component;
 import java.io.BufferedReader;
 import java.io.File;
@@ -14,13 +15,18 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.table.DefaultTableModel;
 import pos.remade.POSScreenUser;
 
 /**
@@ -47,43 +53,15 @@ public class inventory extends javax.swing.JFrame {
 
         jButton1 = new javax.swing.JButton();
         csvc = new javax.swing.JButton();
-        jTabbedPane1 = new javax.swing.JTabbedPane();
-        jPanel4 = new javax.swing.JPanel();
-        tsvty_p = new javax.swing.JTextField();
-        jLabel20 = new javax.swing.JLabel();
-        tms_p = new javax.swing.JTextField();
-        jLabel11 = new javax.swing.JLabel();
-        btv_p = new javax.swing.JTextField();
-        jLabel24 = new javax.swing.JLabel();
-        jLabel30 = new javax.swing.JLabel();
-        SLMPD_p = new javax.swing.JTextField();
-        jPanel5 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        vbab1_p = new javax.swing.JTextField();
-        vbab2_p = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        vbab3_p = new javax.swing.JTextField();
-        jLabel7 = new javax.swing.JLabel();
-        vbab123_p = new javax.swing.JTextField();
-        jLabel16 = new javax.swing.JLabel();
-        vbab123_h = new javax.swing.JTextField();
-        jLabel27 = new javax.swing.JLabel();
-        cmm1_p = new javax.swing.JTextField();
-        jLabel22 = new javax.swing.JLabel();
-        jLabel21 = new javax.swing.JLabel();
-        fful1_p = new javax.swing.JTextField();
-        jLabel26 = new javax.swing.JLabel();
-        fful2_p = new javax.swing.JTextField();
-        jLabel29 = new javax.swing.JLabel();
-        tify_p = new javax.swing.JTextField();
-        to_p = new javax.swing.JTextField();
-        jLabel9 = new javax.swing.JLabel();
-        tslsmbodh_p = new javax.swing.JTextField();
-        jLabel14 = new javax.swing.JLabel();
-        taw_p = new javax.swing.JTextField();
-        jLabel25 = new javax.swing.JLabel();
-        jLabel23 = new javax.swing.JLabel();
-        cmm2_p = new javax.swing.JTextField();
+        jLabel1 = new javax.swing.JLabel();
+        book_titles = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
+        ammt_in_stock_txt = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        inventory_tbl = new javax.swing.JTable();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem5 = new javax.swing.JMenuItem();
@@ -95,7 +73,7 @@ public class inventory extends javax.swing.JFrame {
             }
         });
 
-        jButton1.setText("Update inventory");
+        jButton1.setText("Finalize");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton1ActionPerformed(evt);
@@ -110,267 +88,52 @@ public class inventory extends javax.swing.JFrame {
             }
         });
 
-        tsvty_p.setText("0");
+        jLabel1.setText("Book Title");
 
-        jLabel20.setText("270");
+        book_titles.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Loading..." }));
+        book_titles.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                book_titlesActionPerformed(evt);
+            }
+        });
 
-        tms_p.setText("0");
+        jLabel2.setText("Amount in Stock");
 
-        jLabel11.setText("TMS");
+        inventory_tbl.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
 
-        btv_p.setText("0");
+            },
+            new String [] {
+                "Title", "Ammt"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.Integer.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false
+            };
 
-        jLabel24.setText("BTV");
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
 
-        jLabel30.setText("SLMPD");
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(inventory_tbl);
 
-        SLMPD_p.setText("0");
+        jButton2.setText("Add");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(tsvty_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(jLabel20)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel11)
-                    .addComponent(tms_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btv_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(jLabel24)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(SLMPD_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(jLabel30)))
-                .addContainerGap(134, Short.MAX_VALUE))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jLabel30)
-                        .addGap(8, 8, 8)
-                        .addComponent(SLMPD_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jLabel24)
-                        .addGap(8, 8, 8)
-                        .addComponent(btv_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jLabel11)
-                        .addGap(8, 8, 8)
-                        .addComponent(tms_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jLabel20)
-                        .addGap(8, 8, 8)
-                        .addComponent(tsvty_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(194, Short.MAX_VALUE))
-        );
+        jButton3.setText("Delete");
 
-        jTabbedPane1.addTab("PR", jPanel4);
-
-        jLabel5.setText("VBAB1");
-
-        vbab1_p.setText("0");
-
-        vbab2_p.setText("0");
-
-        jLabel6.setText("VBAB2");
-
-        vbab3_p.setText("0");
-
-        jLabel7.setText("VBAB3");
-
-        vbab123_p.setText("0");
-
-        jLabel16.setText("VBAB123");
-
-        vbab123_h.setText("0");
-
-        jLabel27.setText("VBAB123-H");
-
-        cmm1_p.setText("0");
-
-        jLabel22.setText("CMM1");
-
-        jLabel21.setText("FFUL1");
-
-        fful1_p.setText("0");
-
-        jLabel26.setText("FFUL2");
-
-        fful2_p.setText("0");
-
-        jLabel29.setText("TIFY");
-
-        tify_p.setText("0");
-
-        to_p.setText("0");
-
-        jLabel9.setText("TO");
-
-        tslsmbodh_p.setText("0");
-
-        jLabel14.setText("TSLSMBODH");
-
-        taw_p.setText("0");
-
-        jLabel25.setText("TAW");
-
-        jLabel23.setText("CMM2");
-
-        cmm2_p.setText("0");
-
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(taw_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(jLabel25))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel9)
-                            .addComponent(to_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(tslsmbodh_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel14)))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel5)
-                            .addComponent(vbab1_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel6)
-                            .addComponent(vbab2_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel7)
-                            .addComponent(vbab3_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel16)
-                            .addComponent(vbab123_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel27)
-                            .addComponent(vbab123_h, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cmm1_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(jLabel22)))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cmm2_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(jLabel23)))
-                        .addGap(12, 12, 12)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(fful1_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(jLabel21)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(fful2_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(jLabel26)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(tify_p, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(jLabel29)))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jLabel27)
-                        .addGap(8, 8, 8)
-                        .addComponent(vbab123_h, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(jLabel5)
-                                .addGap(2, 2, 2)
-                                .addComponent(vbab1_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(jLabel6)
-                                .addGap(2, 2, 2)
-                                .addComponent(vbab2_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(jLabel7)
-                                .addGap(2, 2, 2)
-                                .addComponent(vbab3_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGroup(jPanel5Layout.createSequentialGroup()
-                            .addComponent(jLabel16)
-                            .addGap(8, 8, 8)
-                            .addComponent(vbab123_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jLabel22)
-                        .addGap(8, 8, 8)
-                        .addComponent(cmm1_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jLabel21)
-                        .addGap(8, 8, 8)
-                        .addComponent(fful1_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jLabel26)
-                        .addGap(8, 8, 8)
-                        .addComponent(fful2_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jLabel29)
-                        .addGap(8, 8, 8)
-                        .addComponent(tify_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jLabel23)
-                        .addGap(8, 8, 8)
-                        .addComponent(cmm2_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(to_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(tslsmbodh_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel9)
-                            .addComponent(jLabel14))
-                        .addGap(28, 28, 28)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel25)
-                .addGap(8, 8, 8)
-                .addComponent(taw_p, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        jTabbedPane1.addTab("HSVS", jPanel5);
+        jButton4.setText("Edit");
 
         jMenu1.setText("Same number list");
 
@@ -391,166 +154,244 @@ public class inventory extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(book_titles, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1)
-                        .addGap(18, 18, 18)
-                        .addComponent(csvc)
-                        .addGap(0, 102, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(ammt_in_stock_txt, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 337, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(csvc))))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jTabbedPane1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(27, 27, 27)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(csvc))
-                .addContainerGap())
+                    .addComponent(jLabel1)
+                    .addComponent(book_titles, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(ammt_in_stock_txt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(5, 5, 5)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(csvc, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 static int setoff;
+
+
+DefaultTableModel modelTBL;
+
+
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-
-        
-        
-        //heartstone virtual solutions
-    TSI.INVENTORY_TO_gen  = Integer.parseInt(to_p.getText());
-        
-    TSI.INVENTORY_TSLSMBODH  = Integer.parseInt(tslsmbodh_p.getText());
-    TSI.INVENTORY_VBAB1  = Integer.parseInt(vbab1_p.getText());
-    TSI.INVENTORY_VBAB2  = Integer.parseInt(vbab2_p.getText());
-    TSI.INVENTORY_VBAB3  = Integer.parseInt(vbab3_p.getText());
-    TSI.INVENTORY_VBAB123  = Integer.parseInt(vbab123_p.getText());
-    
-    TSI.INVENTORY_CMM1  = Integer.parseInt(cmm1_p.getText());
-    TSI.INVENTORY_CMM2  = Integer.parseInt(cmm2_p.getText());
-     
-    TSI.INVENTORY_H_VBAB123 = Integer.parseInt(vbab123_h.getText());   
-        
-    TSI.INVENTORY_TAW  = Integer.parseInt(taw_p.getText());
-
-        TSI.INVENTORY_TIFY  = Integer.parseInt(tify_p.getText());
-
-            TSI.INVENTORY_FFUL1 = Integer.parseInt(fful1_p.getText());
-    TSI.INVENTORY_FFUL2  = Integer.parseInt(fful2_p.getText());
-
-        
-        
-    //pocket reads
-    
-    TSI.INVENTORY_TMS  = Integer.parseInt(tms_p.getText());
-
-    TSI.INVENTORY_270_paperback  = Integer.parseInt(tsvty_p.getText());
-
-    TSI.INVENTORY_SLMPD  = Integer.parseInt(SLMPD_p.getText());
+// Clear existing inventory
+business.vars.inventoryAmmts.clear();
+business.vars.inventoryAmmts_withoutNumbers.clear();
 
 
-    TSI.INVENTORY_BTV = Integer.parseInt(btv_p.getText());
-   
+for (int i = 0; i < inventory_tbl.getRowCount(); i++) {
 
-               
+    Object book = inventory_tbl.getValueAt(i, 0);
+    Object stock = inventory_tbl.getValueAt(i, 1);
 
-        JOptionPane.showMessageDialog(frame, "Update complete!");
+    System.out.println("ROW: " + i);
+    System.out.println("BOOK: " + book);
+    System.out.println("STOCK: " + stock);
+
+    String abbreviation = book.toString().split(" - ")[1].trim();
+    int amount = Integer.parseInt(stock.toString().trim());
+
+    business.vars.inventoryAmmts.merge(
+        abbreviation,
+        amount,
+        Integer::sum
+    );
+}
+
+// Add missing books with zero inventory
+for (Map.Entry<String, String> book :
+        business.vars.bokTitles_IS.entrySet()) {
+
+    String abbreviation = book.getKey();
+
+    business.vars.inventoryAmmts.putIfAbsent(abbreviation, 0);
+}
+
+// Display final inventory
+System.out.println("Final Inventory: " + business.vars.inventoryAmmts);
+
+JOptionPane.showMessageDialog(frame, "Update complete!");
+
 new POSScreenUser().setVisible(true);
-        setVisible(false);
+setVisible(false);
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
 
-        
-        //this feature is not complete
-        
-        BufferedReader in = null;
-        try {
-            JFileChooser fc = new JFileChooser();
-            FileNameExtensionFilter FNFilter = new FileNameExtensionFilter("Past stock count (CSV)", "CSV");
-            fc.setFileFilter(FNFilter);
-            File file = null;
-            String path = "";
-            int returnVal = fc.showOpenDialog(null);
-            if (returnVal == JFileChooser.APPROVE_OPTION) {
-path = fc.getSelectedFile().toString();
-        file = new File(path);  
-                
-                   System.out.println(path);
-                   
-            in = new BufferedReader(new FileReader(file));
-            String s;
-                        
-
-            while ((s=in.readLine())!=null) {
-       for (int i = 0; i < s.length(); i++) {
-                String[] b = s.split(",");
-
-                if (s.contains("PIATW")) {
-//                     TSI.INVENTORY_PIATW= Integer.parseInt(b[1]);
-                } else if (s.contains("CIATW")) {
-//                    TSI.INVENTORY_CIATW = Integer.parseInt(b[1]);
-                } else if (s.contains("BIATW")) {
-//                    TSI.INVENTORY_BIATW = Integer.parseInt(b[1]);
-                } else if (s.contains("VBAB1")) {
-//                     TSI.INVENTORY_VBAB1 = Integer.parseInt(b[1]);
-                } else if (s.contains("VBAB2")) {
-//                     TSI.INVENTORY_VBAB2 = Integer.parseInt(b[1]);
-                } else if (s.contains("VBAB3")) {
-//                    TSI.INVENTORY_VBAB3 = Integer.parseInt(b[1]);
-                } else if (s.contains("VBABSS")) {
-//                    TSI.INVENTORY_VBABSS = Integer.parseInt(b[1]);
-                } else if (s.contains("CMM")) {
-//                     TSI.INVENTORY_CMM = Integer.parseInt(b[1]);
-              
-                } else if (s.contains("TGWTF")) {
-//                     TSI.INVENTORY_TGWTF = Integer.parseInt(b[1]);
-                } else if (s.contains("TIFY")) {
-//                     TSI.INVENTORY_TIFY = Integer.parseInt(b[1]);
-                } else if (s.contains("TIFU2")) {
-//                     TSI.INVENTORY_TIFY2 = Integer.parseInt(b[1]);
-                    System.out.println(b[1] + "for TIFY2");
-                
-                } else if (s.contains("IIHY")) {
-                    //TSI.INVENTORY_IIHY = Integer.parseInt(b[1]);
-                }  
-                
-                setoff = 2;
-                csvc.setEnabled(true);
-               break; 
-            }
-            
-            }
-            }
-            
-            
-            
-            
-            
-// TODO add your handling code here:
-        } catch (FileNotFoundException ex) {
-            Logger.getLogger(inventory.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (IOException ex) {
-            Logger.getLogger(inventory.class.getName()).log(Level.SEVERE, null, ex);
-        }  
+//        
+//        //this feature is not complete
+//        
+//        BufferedReader in = null;
+//        try {
+//            JFileChooser fc = new JFileChooser();
+//            FileNameExtensionFilter FNFilter = new FileNameExtensionFilter("Past stock count (CSV)", "CSV");
+//            fc.setFileFilter(FNFilter);
+//            File file = null;
+//            String path = "";
+//            int returnVal = fc.showOpenDialog(null);
+//            if (returnVal == JFileChooser.APPROVE_OPTION) {
+//path = fc.getSelectedFile().toString();
+//        file = new File(path);  
+//                
+//                   System.out.println(path);
+//                   
+//            in = new BufferedReader(new FileReader(file));
+//            String s;
+//                        
+//
+//            while ((s=in.readLine())!=null) {
+//       for (int i = 0; i < s.length(); i++) {
+//                String[] b = s.split(",");
+//
+//                if (s.contains("PIATW")) {
+////                     TSI.INVENTORY_PIATW= Integer.parseInt(b[1]);
+//                } else if (s.contains("CIATW")) {
+////                    TSI.INVENTORY_CIATW = Integer.parseInt(b[1]);
+//                } else if (s.contains("BIATW")) {
+////                    TSI.INVENTORY_BIATW = Integer.parseInt(b[1]);
+//                } else if (s.contains("VBAB1")) {
+////                     TSI.INVENTORY_VBAB1 = Integer.parseInt(b[1]);
+//                } else if (s.contains("VBAB2")) {
+////                     TSI.INVENTORY_VBAB2 = Integer.parseInt(b[1]);
+//                } else if (s.contains("VBAB3")) {
+////                    TSI.INVENTORY_VBAB3 = Integer.parseInt(b[1]);
+//                } else if (s.contains("VBABSS")) {
+////                    TSI.INVENTORY_VBABSS = Integer.parseInt(b[1]);
+//                } else if (s.contains("CMM")) {
+////                     TSI.INVENTORY_CMM = Integer.parseInt(b[1]);
+//              
+//                } else if (s.contains("TGWTF")) {
+////                     TSI.INVENTORY_TGWTF = Integer.parseInt(b[1]);
+//                } else if (s.contains("TIFY")) {
+////                     TSI.INVENTORY_TIFY = Integer.parseInt(b[1]);
+//                } else if (s.contains("TIFU2")) {
+////                     TSI.INVENTORY_TIFY2 = Integer.parseInt(b[1]);
+//                    System.out.println(b[1] + "for TIFY2");
+//                
+//                } else if (s.contains("IIHY")) {
+//                    //TSI.INVENTORY_IIHY = Integer.parseInt(b[1]);
+//                }  
+//                
+//                setoff = 2;
+//                csvc.setEnabled(true);
+//               break; 
+//            }
+//            
+//            }
+//            }
+//            
+//            
+//            
+//            
+//            
+//// TODO add your handling code here:
+//        } catch (FileNotFoundException ex) {
+//            Logger.getLogger(inventory.class.getName()).log(Level.SEVERE, null, ex);
+//        } catch (IOException ex) {
+//            Logger.getLogger(inventory.class.getName()).log(Level.SEVERE, null, ex);
+//        }  
         
     }//GEN-LAST:event_jMenuItem5ActionPerformed
 
     private void csvcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_csvcActionPerformed
-JOptionPane.showMessageDialog(frame, "Update complete! Have fun!");
-        new POSScreenUser().setVisible(true);
-        setVisible(false); 
+
+
+
+//JOptionPane.showMessageDialog(frame, "Update complete! Have fun!");
+//        new POSScreenUser().setVisible(true);
+//        setVisible(false); 
        // TODO add your handling code here:
     }//GEN-LAST:event_csvcActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+       DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
 
+for (Map.Entry<String, String> entry : business.vars.bokTitles_IS.entrySet()) {
+    model.addElement(entry.getValue() + " - " + entry.getKey());
+}
+
+book_titles.setModel(model);
+        
+        
+        
+        
+        
+        
+        
+       
+        
+        
+        
+        
+        
         // TODO add your handling code here:
     }//GEN-LAST:event_formWindowOpened
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+
+
+DefaultTableModel model_table = (DefaultTableModel) inventory_tbl.getModel();
+
+
+Object[] row = {book_titles.getSelectedItem().toString(), Integer.parseInt(ammt_in_stock_txt.getText().toString())};
+
+
+model_table.addRow(row);
+
+       
+        
+
+        
+        
+
+
+
+
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void book_titlesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_book_titlesActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_book_titlesActionPerformed
 
     /**
      * @param args the command line arguments
@@ -588,48 +429,20 @@ JOptionPane.showMessageDialog(frame, "Update complete! Have fun!");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextField SLMPD_p;
-    private javax.swing.JTextField btv_p;
-    private javax.swing.JTextField cmm1_p;
-    private javax.swing.JTextField cmm2_p;
+    private javax.swing.JTextField ammt_in_stock_txt;
+    private javax.swing.JComboBox<String> book_titles;
     private javax.swing.JButton csvc;
-    private javax.swing.JTextField fful1_p;
-    private javax.swing.JTextField fful2_p;
+    private javax.swing.JTable inventory_tbl;
     private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel25;
-    private javax.swing.JLabel jLabel26;
-    private javax.swing.JLabel jLabel27;
-    private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel30;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel9;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem5;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JTextField taw_p;
-    private javax.swing.JTextField tify_p;
-    private javax.swing.JTextField tms_p;
-    private javax.swing.JTextField to_p;
-    private javax.swing.JTextField tslsmbodh_p;
-    private javax.swing.JTextField tsvty_p;
-    private javax.swing.JTextField vbab123_h;
-    private javax.swing.JTextField vbab123_p;
-    private javax.swing.JTextField vbab1_p;
-    private javax.swing.JTextField vbab2_p;
-    private javax.swing.JTextField vbab3_p;
+    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 
   

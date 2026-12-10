@@ -33,6 +33,9 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import business.*;
+import java.awt.Container;
+import javax.swing.JButton;
 
 
 /**
@@ -71,24 +74,25 @@ public class POSScreenUser extends javax.swing.JFrame {
         taw_bttn = new javax.swing.JButton();
         the_opportunity_button = new javax.swing.JButton();
         TSLSMBODH_bttn = new javax.swing.JButton();
-        vbab1_bttn = new javax.swing.JButton();
-        vbab2_bttn = new javax.swing.JButton();
-        vbab3_bttn = new javax.swing.JButton();
-        vbab123_bttn = new javax.swing.JButton();
-        cmm1_bttn = new javax.swing.JButton();
-        cmm2_bttn = new javax.swing.JButton();
-        trace_my_steps_button = new javax.swing.JButton();
+        ahofal_bttn = new javax.swing.JButton();
+        tify_bttn = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         custom = new javax.swing.JTextField();
         jButton8 = new javax.swing.JButton();
-        fful1_bttn1 = new javax.swing.JButton();
-        tify_bttn = new javax.swing.JButton();
-        fful2_bttn2 = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        BTV_bttn2 = new javax.swing.JButton();
-        tseventy_bttn = new javax.swing.JButton();
         tms_bttn = new javax.swing.JButton();
-        SLMPD_bttn = new javax.swing.JButton();
+        slmpd1_bttn = new javax.swing.JButton();
+        slmpd2_bttn = new javax.swing.JButton();
+        fah_bttn = new javax.swing.JButton();
+        tms_bttn1 = new javax.swing.JButton();
+        slmpd1_bttn1 = new javax.swing.JButton();
+        taw_bttn1 = new javax.swing.JButton();
+        the_opportunity_button1 = new javax.swing.JButton();
+        TSLSMBODH_bttn1 = new javax.swing.JButton();
+        fah_bttn1 = new javax.swing.JButton();
+        fah_bttn2 = new javax.swing.JButton();
+        jPanel2 = new javax.swing.JPanel();
+        FFLAC2_bttn = new javax.swing.JButton();
+        FFLAC1_bttn = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu2 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
@@ -176,59 +180,19 @@ public class POSScreenUser extends javax.swing.JFrame {
             }
         });
 
-        vbab1_bttn.setText("VBAB1");
-        vbab1_bttn.setEnabled(false);
-        vbab1_bttn.addActionListener(new java.awt.event.ActionListener() {
+        ahofal_bttn.setText("AHOFAL");
+        ahofal_bttn.setEnabled(false);
+        ahofal_bttn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                vbab1_bttnActionPerformed(evt);
+                ahofal_bttnActionPerformed(evt);
             }
         });
 
-        vbab2_bttn.setText("VBAB2");
-        vbab2_bttn.setEnabled(false);
-        vbab2_bttn.addActionListener(new java.awt.event.ActionListener() {
+        tify_bttn.setText("TIFY");
+        tify_bttn.setEnabled(false);
+        tify_bttn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                vbab2_bttnActionPerformed(evt);
-            }
-        });
-
-        vbab3_bttn.setText("VBAB3");
-        vbab3_bttn.setEnabled(false);
-        vbab3_bttn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                vbab3_bttnActionPerformed(evt);
-            }
-        });
-
-        vbab123_bttn.setText("VBAB123");
-        vbab123_bttn.setEnabled(false);
-        vbab123_bttn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                vbab123_bttnActionPerformed(evt);
-            }
-        });
-
-        cmm1_bttn.setText("CMM1");
-        cmm1_bttn.setEnabled(false);
-        cmm1_bttn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmm1_bttnActionPerformed(evt);
-            }
-        });
-
-        cmm2_bttn.setText("CMM2");
-        cmm2_bttn.setEnabled(false);
-        cmm2_bttn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmm2_bttnActionPerformed(evt);
-            }
-        });
-
-        trace_my_steps_button.setText("VBAB123 - H");
-        trace_my_steps_button.setEnabled(false);
-        trace_my_steps_button.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                trace_my_steps_buttonActionPerformed(evt);
+                tify_bttnActionPerformed(evt);
             }
         });
 
@@ -247,27 +211,91 @@ public class POSScreenUser extends javax.swing.JFrame {
             }
         });
 
-        fful1_bttn1.setText("FFUL1");
-        fful1_bttn1.setEnabled(false);
-        fful1_bttn1.addActionListener(new java.awt.event.ActionListener() {
+        tms_bttn.setText("TMS");
+        tms_bttn.setEnabled(false);
+        tms_bttn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fful1_bttn1ActionPerformed(evt);
+                tms_bttnActionPerformed(evt);
             }
         });
 
-        tify_bttn.setText("TIFY");
-        tify_bttn.setEnabled(false);
-        tify_bttn.addActionListener(new java.awt.event.ActionListener() {
+        slmpd1_bttn.setText("SLMPD 1");
+        slmpd1_bttn.setEnabled(false);
+        slmpd1_bttn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tify_bttnActionPerformed(evt);
+                slmpd1_bttnActionPerformed(evt);
             }
         });
 
-        fful2_bttn2.setText("FFUL2");
-        fful2_bttn2.setEnabled(false);
-        fful2_bttn2.addActionListener(new java.awt.event.ActionListener() {
+        slmpd2_bttn.setText("SLMPD 2");
+        slmpd2_bttn.setEnabled(false);
+        slmpd2_bttn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fful2_bttn2ActionPerformed(evt);
+                slmpd2_bttnActionPerformed(evt);
+            }
+        });
+
+        fah_bttn.setText("FAH");
+        fah_bttn.setEnabled(false);
+        fah_bttn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fah_bttnActionPerformed(evt);
+            }
+        });
+
+        tms_bttn1.setText("BTP");
+        tms_bttn1.setEnabled(false);
+        tms_bttn1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tms_bttn1ActionPerformed(evt);
+            }
+        });
+
+        slmpd1_bttn1.setText("270");
+        slmpd1_bttn1.setEnabled(false);
+        slmpd1_bttn1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                slmpd1_bttn1ActionPerformed(evt);
+            }
+        });
+
+        taw_bttn1.setText("WTA");
+        taw_bttn1.setEnabled(false);
+        taw_bttn1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                taw_bttn1ActionPerformed(evt);
+            }
+        });
+
+        the_opportunity_button1.setText("TW");
+        the_opportunity_button1.setEnabled(false);
+        the_opportunity_button1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                the_opportunity_button1ActionPerformed(evt);
+            }
+        });
+
+        TSLSMBODH_bttn1.setText("DTB");
+        TSLSMBODH_bttn1.setEnabled(false);
+        TSLSMBODH_bttn1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TSLSMBODH_bttn1ActionPerformed(evt);
+            }
+        });
+
+        fah_bttn1.setText("BTV");
+        fah_bttn1.setEnabled(false);
+        fah_bttn1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fah_bttn1ActionPerformed(evt);
+            }
+        });
+
+        fah_bttn2.setText("STG");
+        fah_bttn2.setEnabled(false);
+        fah_bttn2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fah_bttn2ActionPerformed(evt);
             }
         });
 
@@ -284,59 +312,74 @@ public class POSScreenUser extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButton8))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(vbab1_bttn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(vbab2_bttn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(vbab3_bttn)
+                        .addComponent(ahofal_bttn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(vbab123_bttn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(trace_my_steps_button))
+                        .addComponent(tify_bttn))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(cmm1_bttn)
+                        .addContainerGap()
+                        .addComponent(tms_bttn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmm2_bttn)
+                        .addComponent(slmpd1_bttn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(tify_bttn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(fful1_bttn1)
-                        .addGap(18, 18, 18)
-                        .addComponent(fful2_bttn2)))
-                .addGap(0, 90, Short.MAX_VALUE))
+                        .addComponent(slmpd2_bttn)))
+                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(taw_bttn)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(the_opportunity_button)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(TSLSMBODH_bttn)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(taw_bttn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(the_opportunity_button)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(TSLSMBODH_bttn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(fah_bttn))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(tms_bttn1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(slmpd1_bttn1))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(taw_bttn1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(the_opportunity_button1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(TSLSMBODH_bttn1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(fah_bttn1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(fah_bttn2)))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(vbab1_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vbab2_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vbab3_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(vbab123_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(trace_my_steps_button, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(ahofal_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tify_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cmm1_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmm2_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(tify_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(fful1_bttn1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(fful2_bttn2, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(tms_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(slmpd1_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(slmpd2_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(taw_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(the_opportunity_button, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(TSLSMBODH_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 164, Short.MAX_VALUE)
+                    .addComponent(TSLSMBODH_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(fah_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(tms_bttn1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(slmpd1_bttn1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(taw_bttn1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(the_opportunity_button1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(TSLSMBODH_bttn1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(fah_bttn1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(fah_bttn2, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 195, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(custom, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -344,37 +387,21 @@ public class POSScreenUser extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        jTabbedPane1.addTab("HeartStone VS", jPanel1);
+        jTabbedPane1.addTab("Ian Schrauth", jPanel1);
 
-        BTV_bttn2.setText("BTV");
-        BTV_bttn2.setEnabled(false);
-        BTV_bttn2.addActionListener(new java.awt.event.ActionListener() {
+        FFLAC2_bttn.setText("Faefall Academy 2");
+        FFLAC2_bttn.setEnabled(false);
+        FFLAC2_bttn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BTV_bttn2ActionPerformed(evt);
+                FFLAC2_bttnActionPerformed(evt);
             }
         });
 
-        tseventy_bttn.setText("270");
-        tseventy_bttn.setEnabled(false);
-        tseventy_bttn.addActionListener(new java.awt.event.ActionListener() {
+        FFLAC1_bttn.setText("Faefall Academy 1");
+        FFLAC1_bttn.setEnabled(false);
+        FFLAC1_bttn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tseventy_bttnActionPerformed(evt);
-            }
-        });
-
-        tms_bttn.setText("TMS");
-        tms_bttn.setEnabled(false);
-        tms_bttn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tms_bttnActionPerformed(evt);
-            }
-        });
-
-        SLMPD_bttn.setText("SLMPD");
-        SLMPD_bttn.setEnabled(false);
-        SLMPD_bttn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                SLMPD_bttnActionPerformed(evt);
+                FFLAC1_bttnActionPerformed(evt);
             }
         });
 
@@ -384,28 +411,22 @@ public class POSScreenUser extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(tseventy_bttn)
+                .addComponent(FFLAC1_bttn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(BTV_bttn2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(tms_bttn)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(SLMPD_bttn)
-                .addContainerGap(203, Short.MAX_VALUE))
+                .addComponent(FFLAC2_bttn)
+                .addContainerGap(234, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(BTV_bttn2, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tseventy_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tms_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(SLMPD_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(340, Short.MAX_VALUE))
+                    .addComponent(FFLAC2_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(FFLAC1_bttn, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(515, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Pocket Reads", jPanel2);
+        jTabbedPane1.addTab("I. S. Joseph", jPanel2);
 
         jMenu2.setText("File");
 
@@ -497,21 +518,20 @@ public class POSScreenUser extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 447, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton4)
-                            .addComponent(price, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 397, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton17)
-                            .addComponent(jButton5))))
-                .addGap(0, 10, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton4)
+                    .addComponent(price, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 397, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton17)
+                    .addComponent(jButton5))
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jTabbedPane1)
+                .addContainerGap())
         );
 
         pack();
@@ -555,83 +575,83 @@ public class POSScreenUser extends javax.swing.JFrame {
 
         
 
-        switch (table.getModel().getValueAt(row, 0).toString()) {
-            case "Vacillating Brown and Black: Vol. 1 - 3 (Hardcover)": //change to hardback vbab123
-           deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_H_VBAB123, TSI.STOCK_H_VBAB123, null, price);
-break;
-     
-                 //add deletehelper
-
-        
-            case "The Opportunity (softcover)":
-                    deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TO_gen, TSI.STOCK_TO_gen, the_opportunity_button, price);
-              break;
-
-            case "Trace My Steps (Softcover)":
-                   deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TMS, TSI.STOCK_TMS, null, price);
-break;
-            
-
-            case "Vacillating Brown and Black: Vol. 1 (Softcover)":
-            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_VBAB1, TSI.STOCK_VBAB1, vbab1_bttn, price);
-              break;
-
-            case "Vacillating Brown and Black: Vol. 2 (Softcover)":
-               deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_VBAB2, TSI.STOCK_VBAB2, vbab2_bttn, price);
-              break;
-
-            case "Vacillating Brown and Black: Vol. 3 (Softcover)":
-                deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_VBAB3, TSI.STOCK_VBAB3, vbab3_bttn, price);
-              break;
-           case "Vacillating Brown and Black: Vol. 1 - 3 (Softcover)":
-                deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_VBAB123, TSI.STOCK_VBAB123, vbab123_bttn, price);
-              break;
-           case "Call me maybe: Vol. 1 (Softcover)":
-            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_CMM1, TSI.STOCK_CMM1, cmm1_bttn, price);
-              break;
-            case "Call me maybe: Vol. 2 (softcover)":
-            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_CMM2, TSI.STOCK_CMM2, cmm2_bttn, price);
-              break;
-
-       case "Faithful: Vol. 1 (Softcover)":
-            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_FFUL1, TSI.STOCK_FFUL1, fful1_bttn1, price);
-              break;
-      case "Faithful: Vol. 2 (Softcover)":
-            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_FFUL2, TSI.STOCK_FFUL2, fful2_bttn2, price);
-              break;
-              
-                    case "Till I Find You (Softcover)":
-            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TIFY, TSI.STOCK_TIFY, tify_bttn, price);
-              break;
-
-           case "270 (softcover)":
-              deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_270_paperback, TSI.STOCK_270_paperback, tseventy_bttn, price);
-              break;
-        
-              
-              
-                case "The American Way":
-              deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TAW, TSI.STOCK_TAW, taw_bttn, price);
-              break;
-              
-              
-                case "Beyond the Veil":
-              deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_BTV, TSI.STOCK_BTV, BTV_bttn2, price);
-              break;
-              
-              
-              
-                case "TSLSMBODH":
-              deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TSLSMBODH, TSI.STOCK_TSLSMBODH, TSLSMBODH_bttn, price);
-              break;
- 
-            default:
-                Component frame = null;
-            JOptionPane.showMessageDialog(frame, "Nothing is selcted.");
-            break;
-            
-            
-        }
+//        switch (table.getModel().getValueAt(row, 0).toString()) {
+//            case "Vacillating Brown and Black: Vol. 1 - 3 (Hardcover)": //change to hardback vbab123
+//           deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_H_VBAB123, TSI.STOCK_H_VBAB123, null, price);
+//break;
+//     
+//                 //add deletehelper
+//
+//        
+//            case "The Opportunity (softcover)":
+//                    deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TO_gen, TSI.STOCK_TO_gen, the_opportunity_button, price);
+//              break;
+//
+//            case "Trace My Steps (Softcover)":
+//                   deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TMS, TSI.STOCK_TMS, null, price);
+//break;
+//            
+//
+//            case "Vacillating Brown and Black: Vol. 1 (Softcover)":
+//            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_VBAB1, TSI.STOCK_VBAB1, ahofal_bttn, price);
+//              break;
+//
+//            case "Vacillating Brown and Black: Vol. 2 (Softcover)":
+//               deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_VBAB2, TSI.STOCK_VBAB2, vbab2_bttn, price);
+//              break;
+//
+//            case "Vacillating Brown and Black: Vol. 3 (Softcover)":
+//                deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_VBAB3, TSI.STOCK_VBAB3, vbab3_bttn, price);
+//              break;
+//           case "Vacillating Brown and Black: Vol. 1 - 3 (Softcover)":
+//                deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_VBAB123, TSI.STOCK_VBAB123, vbab123_bttn, price);
+//              break;
+//           case "Call me maybe: Vol. 1 (Softcover)":
+//            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_CMM1, TSI.STOCK_CMM1, cmm1_bttn, price);
+//              break;
+//            case "Call me maybe: Vol. 2 (softcover)":
+//            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_CMM2, TSI.STOCK_CMM2, cmm2_bttn, price);
+//              break;
+//
+//       case "Faithful: Vol. 1 (Softcover)":
+//            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_FFUL1, TSI.STOCK_FFUL1, tms_bttn, price);
+//              break;
+//      case "Faithful: Vol. 2 (Softcover)":
+//            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_FFUL2, TSI.STOCK_FFUL2, slmpd1_bttn, price);
+//              break;
+//              
+//                    case "Till I Find You (Softcover)":
+//            deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TIFY, TSI.STOCK_TIFY, tify_bttn, price);
+//              break;
+//
+//           case "270 (softcover)":
+//              deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_270_paperback, TSI.STOCK_270_paperback, FFLAC1_bttn, price);
+//              break;
+//        
+//              
+//              
+//                case "The American Way":
+//              deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TAW, TSI.STOCK_TAW, taw_bttn, price);
+//              break;
+//              
+//              
+//                case "Beyond the Veil":
+//              deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_BTV, TSI.STOCK_BTV, FFLAC2_bttn, price);
+//              break;
+//              
+//              
+//              
+//                case "TSLSMBODH":
+//              deleteHelper.delete(model, numRows2, row, priceToRemove, TSI.BILL_TOTAL, TSI.INVENTORY_TSLSMBODH, TSI.STOCK_TSLSMBODH, TSLSMBODH_bttn, price);
+//              break;
+// 
+//            default:
+//                Component frame = null;
+//            JOptionPane.showMessageDialog(frame, "Nothing is selcted.");
+//            break;
+//            
+//            
+//        }
     
 
 
@@ -759,41 +779,10 @@ break;
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
 
-        DefaultTableModel model = (DefaultTableModel) table.getModel();
+updateBookButtons(jPanel1);
+        
 
-        checkForStockHelper.checkForStock(TSI.INVENTORY_TO_gen , the_opportunity_button);
-//    checkForStockHelper.checkForStock(TSI.INVENTORY_TO_bookClub , XXX);
-//            checkForStockHelper.checkForStock(TSI.INVENTORY_TO_WithNovelette , XXX);
-//                    checkForStockHelper.checkForStock(TSI.INVENTORY_TO_dustJacket , XXX);
-                        
-//the opportunity, part II and editions
-checkForStockHelper.checkForStock(TSI.INVENTORY_TMS , trace_my_steps_button);
-//  checkForStockHelper.checkForStock(TSI.INVENTORY_TO2_dustJacket , XXX);
-//checkForStockHelper.checkForStock(TSI.INVENTORY_TO2_bookClub , XXX);
-
-    
-    
-
-
-        //270 and editions
-    checkForStockHelper.checkForStock(TSI.INVENTORY_270_paperback , tseventy_bttn);
-//        checkForStockHelper.checkForStock(TSI.INVENTORY_270_hardcover , XXX);
-
-    //books without other editions
-checkForStockHelper.checkForStock(TSI.INVENTORY_TSLSMBODH , TSLSMBODH_bttn);
-checkForStockHelper.checkForStock(TSI.INVENTORY_VBAB1 , vbab1_bttn);
-checkForStockHelper.checkForStock(TSI.INVENTORY_VBAB2 , vbab2_bttn);
-checkForStockHelper.checkForStock(TSI.INVENTORY_VBAB3 , vbab3_bttn);
-checkForStockHelper.checkForStock(TSI.INVENTORY_VBAB123 , vbab123_bttn);
-    
-checkForStockHelper.checkForStock(TSI.INVENTORY_CMM1 , cmm1_bttn);
-checkForStockHelper.checkForStock(TSI.INVENTORY_CMM2 , cmm2_bttn);
-
-
-checkForStockHelper.checkForStock(TSI.INVENTORY_TAW , taw_bttn);
-checkForStockHelper.checkForStock(TSI.INVENTORY_BTV, BTV_bttn2);
-
-    checkForStockHelper.checkForStock(TSI.INVENTORY_H_VBAB123, BTV_bttn2);
+        // enable and disable buttons based on what is in stock in the map and what is not
 
 
         
@@ -869,7 +858,6 @@ checkForStockHelper.checkForStock(TSI.INVENTORY_BTV, BTV_bttn2);
 
     private void the_opportunity_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_the_opportunity_buttonActionPerformed
 
-            
         
         
         
@@ -877,11 +865,13 @@ checkForStockHelper.checkForStock(TSI.INVENTORY_BTV, BTV_bttn2);
 
         addToBillHelper atbHelper = new addToBillHelper();
 
-        atbHelper.addToTable(model, "The Opportunity (softcover)", p.PRICE_TO_gen, price);
+        atbHelper.addToTable(model, "The Opportunity",vars.bookPrices.get(the_opportunity_button.getText().toString()), price);
 
-TSI.INVENTORY_TO_gen = TSI.INVENTORY_TO_gen - 1;
-
-        if (TSI.INVENTORY_TO_gen == 0) {
+            int newAmmt = TSI.inventoryAmmts.get(vars.bookTitleAbbreviations_IS.get("The Opportunity")) - 1;
+            TSI.inventoryAmmts.put(vars.bookTitleAbbreviations_IS.get("The Opportunity"), newAmmt);
+        
+        
+        if (newAmmt == 0) {
             the_opportunity_button.setEnabled(false);
         }   
         
@@ -889,237 +879,76 @@ TSI.INVENTORY_TO_gen = TSI.INVENTORY_TO_gen - 1;
         // TODO add your handling code here:
     }//GEN-LAST:event_the_opportunity_buttonActionPerformed
 
-    private void TSLSMBODH_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TSLSMBODH_bttnActionPerformed
+    private void FFLAC2_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FFLAC2_bttnActionPerformed
+       
+        // TODO add your handling code here:
+    }//GEN-LAST:event_FFLAC2_bttnActionPerformed
 
-        
-        
-        DefaultTableModel model = (DefaultTableModel) table.getModel();
+    private void FFLAC1_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FFLAC1_bttnActionPerformed
+         // TODO add your handling code here:
+    }//GEN-LAST:event_FFLAC1_bttnActionPerformed
 
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "TSLSMBODH", p.PRICE_TSLSMBODH, price);
-
-TSI.INVENTORY_TSLSMBODH = TSI.INVENTORY_TSLSMBODH - 1;
-
-        if (TSI.INVENTORY_TSLSMBODH == 0) {
-           TSLSMBODH_bttn.setEnabled(false);
-        }           // TODO add your handling code here:
-    }//GEN-LAST:event_TSLSMBODH_bttnActionPerformed
-
-    private void vbab1_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_vbab1_bttnActionPerformed
- DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Vacillating Brown and Black: Vol. 1 (Softcover)", p.PRICE_VBAB1, price);
-
-TSI.INVENTORY_VBAB1 = TSI.INVENTORY_VBAB1 - 1;
-
-        if (TSI.INVENTORY_VBAB1 == 0) {
-           vbab1_bttn.setEnabled(false);
-        }          // TODO add your handling code here:
-    }//GEN-LAST:event_vbab1_bttnActionPerformed
-
-    private void vbab2_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_vbab2_bttnActionPerformed
- DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Vacillating Brown and Black: Vol. 2 (Softcover)", p.PRICE_VBAB2, price);
-
-TSI.INVENTORY_VBAB2 = TSI.INVENTORY_VBAB2 - 1;
-
-        if (TSI.INVENTORY_VBAB2 == 0) {
-           vbab2_bttn.setEnabled(false);
-        }        // TODO add your handling code here:
-    }//GEN-LAST:event_vbab2_bttnActionPerformed
-
-    private void vbab3_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_vbab3_bttnActionPerformed
-DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Vacillating Brown and Black: Vol. 3 (Softcover)", p.PRICE_VBAB3, price);
-
-TSI.INVENTORY_VBAB3 = TSI.INVENTORY_VBAB3 - 1;
-
-        if (TSI.INVENTORY_VBAB2 == 0) {
-           vbab3_bttn.setEnabled(false);
-        }          // TODO add your handling code here:
-    }//GEN-LAST:event_vbab3_bttnActionPerformed
-
-    private void vbab123_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_vbab123_bttnActionPerformed
-DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Vacillating Brown and Black: Vol. 1 - 3 (Softcover)", p.PRICE_VBAB123, price);
-
-TSI.INVENTORY_VBAB123 = TSI.INVENTORY_VBAB123 - 1;
-
-        if (TSI.INVENTORY_VBAB123 == 0) {
-           vbab123_bttn.setEnabled(false);
-        }          // TODO add your handling code here:
-    }//GEN-LAST:event_vbab123_bttnActionPerformed
-
-    private void cmm1_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmm1_bttnActionPerformed
-DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Call me maybe: Vol. 1 (softcover)", p.PRICE_CMM1, price);
-
-TSI.INVENTORY_CMM1 = TSI.INVENTORY_CMM1 - 1;
-
-        if (TSI.INVENTORY_CMM1 == 0) {
-           cmm1_bttn.setEnabled(false);
-        }         // TODO add your handling code here:
-    }//GEN-LAST:event_cmm1_bttnActionPerformed
-
-    private void cmm2_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmm2_bttnActionPerformed
-DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Call me maybe: Vol. 2 (softcover)", p.PRICE_CMM2, price);
-
-TSI.INVENTORY_CMM2 = TSI.INVENTORY_CMM2 - 1;
-
-        if (TSI.INVENTORY_CMM2 == 0) {
-           cmm2_bttn.setEnabled(false);
-        }        // TODO add your handling code here:
-    }//GEN-LAST:event_cmm2_bttnActionPerformed
+    private void slmpd1_bttn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_slmpd1_bttn1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_slmpd1_bttn1ActionPerformed
 
     private void taw_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_taw_bttnActionPerformed
-DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "The American Way", p.PRICE_TAW, price);
-
-TSI.INVENTORY_TAW = TSI.INVENTORY_TAW - 1;
-
-        if (TSI.INVENTORY_TAW == 0) {
-           taw_bttn.setEnabled(false);
-        }            // TODO add your handling code here:
+          // TODO add your handling code here:
     }//GEN-LAST:event_taw_bttnActionPerformed
 
-    private void BTV_bttn2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTV_bttn2ActionPerformed
-DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Beyond the Veil", p.PRICE_BTV, price);
-
-TSI.INVENTORY_BTV = TSI.INVENTORY_BTV - 1;
-
-        if (TSI.INVENTORY_BTV == 0) {
-           BTV_bttn2.setEnabled(false);
-        } 
+    private void tms_bttn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tms_bttn1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_BTV_bttn2ActionPerformed
+    }//GEN-LAST:event_tms_bttn1ActionPerformed
 
-    private void tseventy_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tseventy_bttnActionPerformed
-        
-        DefaultTableModel model = (DefaultTableModel) table.getModel();
+    private void the_opportunity_button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_the_opportunity_button1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_the_opportunity_button1ActionPerformed
 
-        addToBillHelper atbHelper = new addToBillHelper();
+    private void taw_bttn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_taw_bttn1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_taw_bttn1ActionPerformed
 
-        atbHelper.addToTable(model, "270 (softcover)", p.PRICE_270_paperback, price);
+    private void TSLSMBODH_bttn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TSLSMBODH_bttn1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TSLSMBODH_bttn1ActionPerformed
 
-TSI.INVENTORY_270_paperback = TSI.INVENTORY_270_paperback - 1;
+    private void fah_bttn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fah_bttn1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_fah_bttn1ActionPerformed
 
-        if (TSI.INVENTORY_270_paperback == 0) {
-            tseventy_bttn.setEnabled(false);
-        }          // TODO add your handling code here:
-    }//GEN-LAST:event_tseventy_bttnActionPerformed
+    private void fah_bttn2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fah_bttn2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_fah_bttn2ActionPerformed
+
+    private void fah_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fah_bttnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_fah_bttnActionPerformed
+
+    private void TSLSMBODH_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TSLSMBODH_bttnActionPerformed
+
+              // TODO add your handling code here:
+    }//GEN-LAST:event_TSLSMBODH_bttnActionPerformed
+
+    private void slmpd2_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_slmpd2_bttnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_slmpd2_bttnActionPerformed
+
+    private void slmpd1_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_slmpd1_bttnActionPerformed
+          // TODO add your handling code here:
+    }//GEN-LAST:event_slmpd1_bttnActionPerformed
 
     private void tms_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tms_bttnActionPerformed
-    DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Trace My Steps (Softcover)", p.PRICE_TMS, price);
-
-        TSI.INVENTORY_TMS = TSI.INVENTORY_TMS - 1;
-
-        if (TSI.INVENTORY_TMS == 0) {
-            trace_my_steps_button.setEnabled(false);
-        }        // TODO add your handling code here:
+            // TODO add your handling code here:
     }//GEN-LAST:event_tms_bttnActionPerformed
 
-    private void SLMPD_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SLMPD_bttnActionPerformed
-  DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "SLMPD 1", p.PRICE_SLMPD, price);
-
-        TSI.INVENTORY_SLMPD = TSI.INVENTORY_SLMPD - 1;
-
-        if (TSI.INVENTORY_SLMPD == 0) {
-            SLMPD_bttn.setEnabled(false);
-        }         // TODO add your handling code here:
-    }//GEN-LAST:event_SLMPD_bttnActionPerformed
-
-    private void trace_my_steps_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_trace_my_steps_buttonActionPerformed
-DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Vacillating Brown and Black: Vol. 1 - 3 (Hardcover)", p.PRICE_H_VBAB123, price);
-
-TSI.INVENTORY_H_VBAB123 = TSI.INVENTORY_H_VBAB123 - 1;
-
-        if (TSI.INVENTORY_H_VBAB123 == 0) {
-          BTV_bttn2.setEnabled(false);
-        }    
-
-    
-        // TODO add your handling code here:
-    }//GEN-LAST:event_trace_my_steps_buttonActionPerformed
-
-    private void fful1_bttn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fful1_bttn1ActionPerformed
- DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Faithful: Vol. 1 (Softcover)", p.PRICE_FFUL1, price);
-
-TSI.INVENTORY_FFUL1 = TSI.INVENTORY_FFUL1 - 1;
-
-        if (TSI.INVENTORY_FFUL1 == 0) {
-           fful1_bttn1.setEnabled(false);
-        }        // TODO add your handling code here:
-    }//GEN-LAST:event_fful1_bttn1ActionPerformed
-
     private void tify_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tify_bttnActionPerformed
-DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Till I Find You (Softcover)", p.PRICE_TIFY, price);
-
-TSI.INVENTORY_TIFY = TSI.INVENTORY_TIFY - 1;
-
-        if (TSI.INVENTORY_TIFY == 0) {
-           tify_bttn.setEnabled(false);
-        }         // TODO add your handling code here:
+        
+        // TODO add your handling code here:
     }//GEN-LAST:event_tify_bttnActionPerformed
 
-    private void fful2_bttn2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fful2_bttn2ActionPerformed
- DefaultTableModel model = (DefaultTableModel) table.getModel();
-
-        addToBillHelper atbHelper = new addToBillHelper();
-
-        atbHelper.addToTable(model, "Faithful: Vol. 2 (Software)", p.PRICE_FFUL2, price);
-
-TSI.INVENTORY_FFUL2 = TSI.INVENTORY_FFUL2 - 1;
-
-        if (TSI.INVENTORY_FFUL2 == 0) {
-           fful2_bttn2.setEnabled(false);
-        }          // TODO add your handling code here:
-    }//GEN-LAST:event_fful2_bttn2ActionPerformed
+    private void ahofal_bttnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ahofal_bttnActionPerformed
+              // TODO add your handling code here:
+    }//GEN-LAST:event_ahofal_bttnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1161,14 +990,15 @@ TSI.INVENTORY_FFUL2 = TSI.INVENTORY_FFUL2 - 1;
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton BTV_bttn2;
-    private javax.swing.JButton SLMPD_bttn;
+    private javax.swing.JButton FFLAC1_bttn;
+    private javax.swing.JButton FFLAC2_bttn;
     private javax.swing.JButton TSLSMBODH_bttn;
-    private javax.swing.JButton cmm1_bttn;
-    private javax.swing.JButton cmm2_bttn;
+    private javax.swing.JButton TSLSMBODH_bttn1;
+    private javax.swing.JButton ahofal_bttn;
     private javax.swing.JTextField custom;
-    private javax.swing.JButton fful1_bttn1;
-    private javax.swing.JButton fful2_bttn2;
+    private javax.swing.JButton fah_bttn;
+    private javax.swing.JButton fah_bttn1;
+    private javax.swing.JButton fah_bttn2;
     private javax.swing.JButton jButton17;
     public static javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
@@ -1189,17 +1019,17 @@ TSI.INVENTORY_FFUL2 = TSI.INVENTORY_FFUL2 - 1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
     public javax.swing.JLabel price;
+    private javax.swing.JButton slmpd1_bttn;
+    private javax.swing.JButton slmpd1_bttn1;
+    private javax.swing.JButton slmpd2_bttn;
     public static javax.swing.JTable table;
     private javax.swing.JButton taw_bttn;
+    private javax.swing.JButton taw_bttn1;
     private javax.swing.JButton the_opportunity_button;
+    private javax.swing.JButton the_opportunity_button1;
     private javax.swing.JButton tify_bttn;
     private javax.swing.JButton tms_bttn;
-    private javax.swing.JButton trace_my_steps_button;
-    private javax.swing.JButton tseventy_bttn;
-    private javax.swing.JButton vbab123_bttn;
-    private javax.swing.JButton vbab1_bttn;
-    private javax.swing.JButton vbab2_bttn;
-    private javax.swing.JButton vbab3_bttn;
+    private javax.swing.JButton tms_bttn1;
     // End of variables declaration//GEN-END:variables
 //
 //    private void createStockCSV() throws FileNotFoundException {
@@ -1268,6 +1098,31 @@ TSI.INVENTORY_FFUL2 = TSI.INVENTORY_FFUL2 - 1;
 //    
 //    
 //    
+    
+    
+    
+    public void updateBookButtons(Container container) {
+
+    for (Component component : jPanel1.getComponents()) {
+
+    if (component instanceof JButton button) {
+
+        String abbreviation = button.getText().trim()
+                .replace(" ", "");
+
+        int stock = business.vars.inventoryAmmts.getOrDefault(
+                abbreviation, 0
+        );
+
+        button.setEnabled(stock >= 1);
+
+        System.out.println(
+            abbreviation + " | " + stock
+            + " | " + button.isEnabled()
+        );
+    }
+}
+}
     
     
     
